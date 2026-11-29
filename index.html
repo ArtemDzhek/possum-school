@@ -14,10 +14,13 @@
 </head>
 <body>
   <div id="app" class="app-shell">
-    <!-- Top Read-Only Zone (25% max) -->
-    <header class="top-bar" id="top-bar">
+    <!-- Top Read-Only Zone (hidden on Welcome Screen, shown on Hub & Lesson screens) -->
+    <header class="top-bar hidden" id="top-bar">
       <div class="top-bar__left">
         <button id="btn-back-hub" class="icon-btn hidden" aria-label="Wróć do listy lekcji" title="Zamknij lekcję">✕</button>
+        <button id="btn-brand-welcome" class="brand-home-btn" aria-label="Wróć do ekranu powitalnego" title="Ekran powitalny Possum School">
+          <img src="./media/possum_school_logo.jpg" alt="Logo Possum School" class="top-brand-logo" />
+        </button>
         <div class="top-bar__titles">
           <span id="top-subtitle" class="top-subtitle">Possum School • Certyfikat B2</span>
           <h1 id="top-title" class="top-title">Program B2 — Pakiet 1</h1>
@@ -68,7 +71,7 @@
       <div class="setting-row">
         <div>
           <strong>Ogranicz animacje (Reduce Motion)</strong>
-          <p class="muted-small">Wyłącza przejścia kart, animację maskotki oraz mikroanimacje przycisków.</p>
+          <p class="muted-small">Wyłącza przejścia ekranów, animację maskotki oraz mikroanimacje przycisków.</p>
         </div>
         <label class="switch">
           <input type="checkbox" id="toggle-reduce-motion" />

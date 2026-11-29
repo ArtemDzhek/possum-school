@@ -1,4 +1,4 @@
-/* Possum School — Program B2 (Pakiet 1) Mobile-First & One-Handed UX */
+/* Possum School — Program B2 (Pakiet 1) Mobile-First & One-Handed UX v3 */
 :root {
   --bg-primary: #F8F7F4;
   --bg-surface: #FFFFFF;
@@ -85,36 +85,157 @@ html, body {
   background: var(--bg-primary);
 }
 
-/* Possum Mascot Banner & Animation (respects Reduce Motion) */
+/* Animations (strictly disabled under Reduce Motion) */
 @keyframes possum-bob {
   0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-3px) rotate(1.5deg); }
+  50% { transform: translateY(-4px) rotate(1.2deg); }
 }
 
-.possum-mascot {
-  width: 64px;
-  height: 64px;
-  flex-shrink: 0;
-  animation: possum-bob 3.4s ease-in-out infinite;
+@keyframes screen-fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-.possum-mascot--lg {
-  width: 92px;
-  height: 92px;
-  margin: 0 auto 8px auto;
-  display: block;
+.screen-animate {
+  animation: screen-fade-in 220ms ease-out;
 }
 
-body.reduce-motion .possum-mascot {
+body.reduce-motion .screen-animate,
+body.reduce-motion .welcome-logo,
+body.reduce-motion .possum-logo-img {
   animation: none !important;
   transform: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .possum-mascot {
+  .screen-animate,
+  .welcome-logo,
+  .possum-logo-img {
     animation: none !important;
     transform: none !important;
   }
+}
+
+/* Welcome Screen (Section 3.0 — 100dvh without scroll) */
+.welcome-screen {
+  min-height: calc(100dvh - 110px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 8px 0 12px 0;
+}
+
+.welcome-top-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.welcome-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 12px 12px 24px 12px;
+}
+
+.welcome-logo {
+  width: 150px;
+  height: 150px;
+  border-radius: 28px;
+  object-fit: cover;
+  background: var(--bg-surface);
+  border: 2px solid var(--border-subtle);
+  box-shadow: 0 8px 24px rgba(34, 40, 49, 0.08);
+  margin-bottom: 20px;
+  animation: possum-bob 3.6s ease-in-out infinite;
+}
+
+.welcome-title {
+  margin: 0 0 6px 0;
+  font-size: 26px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.welcome-subtitle {
+  margin: 0 0 14px 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent-primary);
+}
+
+.welcome-desc {
+  margin: 0 0 18px 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  max-width: 38ch;
+}
+
+.welcome-xp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--accent-warm-soft);
+  border: 1px solid #F0CFA3;
+  color: #8F5317;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.welcome-xp-badge--new {
+  background: var(--accent-primary-soft);
+  border-color: #BFD8D6;
+  color: var(--accent-primary);
+}
+
+/* Top Brand Logo & Hub Welcome */
+.brand-home-btn {
+  padding: 0;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.top-brand-logo {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+
+.possum-logo-img {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  object-fit: cover;
+  border: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+  animation: possum-bob 3.6s ease-in-out infinite;
+}
+
+.possum-logo-img--lg {
+  width: 96px;
+  height: 96px;
+  border-radius: 22px;
+  margin: 0 auto 10px auto;
+  display: block;
+  box-shadow: 0 4px 14px rgba(34, 40, 49, 0.08);
 }
 
 .hub-welcome {
@@ -190,8 +311,8 @@ body.reduce-motion .possum-mascot {
 }
 
 .icon-btn {
-  min-width: 44px;
-  min-height: 44px;
+  min-width: 48px;
+  min-height: 48px;
   border-radius: 12px;
   border: 1px solid var(--border-subtle);
   background: var(--bg-surface);
@@ -243,6 +364,10 @@ body.reduce-motion .possum-mascot {
 .main-content {
   flex: 1;
   padding: 16px 16px 124px 16px;
+}
+
+.main-content--welcome {
+  padding-bottom: 96px;
 }
 
 .card {
@@ -865,7 +990,7 @@ body.hand-left .bottom-bar__inner .btn-primary {
 
 .btn-primary {
   width: 100%;
-  min-height: 52px;
+  min-height: 54px;
   border-radius: var(--radius-btn);
   border: none;
   background: var(--accent-primary);

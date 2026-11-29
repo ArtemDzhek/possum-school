@@ -1,6 +1,7 @@
-// Possum School — Program B2 (Pakiet 1) Interactive Controller v2
+// Possum School — Program B2 (Pakiet 1) Interactive Controller v3 (Welcome Screen + New Brand Logo)
 (function () {
-  const STORAGE_KEY = "possum_school_b2_pakiet1_v2";
+  const STORAGE_KEY = "possum_school_b2_pakiet1_v3";
+  const LOGO_PATH = "./media/possum_school_logo.jpg";
   const lessons = window.POSSUM_B2_PAKIET_1 || [];
 
   const defaultState = {
@@ -16,38 +17,16 @@
   };
 
   let state = loadState();
-  let view = { screen: "hub", lessonId: null, module: 1, filterTag: "all" };
+  let view = { screen: "welcome", lessonId: null, module: 1, filterTag: "all" };
   let activeInputEl = null;
 
   let mod1State = {};
   let mod2State = {};
   let mod3State = {};
 
-  function getPossumSvg(large) {
-    const cls = large ? "possum-mascot possum-mascot--lg" : "possum-mascot";
-    return `
-      <svg class="${cls}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Maskotka Possum School">
-        <circle cx="60" cy="60" r="56" fill="#EBF3F2" stroke="#2F6F6D" stroke-width="3"/>
-        <circle cx="34" cy="36" r="14" fill="#8D96A5" stroke="#222831" stroke-width="2.5"/>
-        <circle cx="34" cy="36" r="8" fill="#F2B8B5"/>
-        <circle cx="86" cy="36" r="14" fill="#8D96A5" stroke="#222831" stroke-width="2.5"/>
-        <circle cx="86" cy="36" r="8" fill="#F2B8B5"/>
-        <path d="M28 62C28 42 42 30 60 30C78 30 92 42 92 62C92 80 76 92 60 94C44 92 28 80 28 62Z" fill="#B5BDC9" stroke="#222831" stroke-width="2.5"/>
-        <path d="M35 64C35 49 46 40 60 40C74 40 85 49 85 64C85 78 72 89 60 91C48 89 35 78 35 64Z" fill="#F8F7F4"/>
-        <circle cx="48" cy="58" r="4.5" fill="#222831"/>
-        <circle cx="72" cy="58" r="4.5" fill="#222831"/>
-        <circle cx="49.5" cy="56.5" r="1.5" fill="#FFFFFF"/>
-        <circle cx="73.5" cy="56.5" r="1.5" fill="#FFFFFF"/>
-        <ellipse cx="60" cy="72" rx="6" ry="4.5" fill="#D98A3C"/>
-        <path d="M52 79C55 83 65 83 68 79" stroke="#222831" stroke-width="2.5" stroke-linecap="round"/>
-        <path d="M24 68H37M24 74H36M83 68H96M84 74H96" stroke="#5C6470" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-    `;
-  }
-
   function loadState() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("possum_school_b2_pakiet1_v2");
       if (!raw) return JSON.parse(JSON.stringify(defaultState));
       const parsed = JSON.parse(raw);
       return {
@@ -89,22 +68,33 @@
   }
 
   function updateHeader() {
+    const topBar = document.getElementById("top-bar");
     const xpBadge = document.getElementById("xp-badge");
     const backBtn = document.getElementById("btn-back-hub");
+    const brandBtn = document.getElementById("btn-brand-welcome");
     const stepper = document.getElementById("module-stepper");
     const topTitle = document.getElementById("top-title");
     const topSub = document.getElementById("top-subtitle");
 
+    if (view.screen === "welcome") {
+      topBar.classList.add("hidden");
+      stepper.classList.add("hidden");
+      return;
+    }
+
+    topBar.classList.remove("hidden");
     xpBadge.textContent = `${getTotalXP()} / 180 XP`;
 
     if (view.screen === "hub") {
       backBtn.classList.add("hidden");
+      brandBtn.classList.remove("hidden");
       stepper.classList.add("hidden");
       topSub.textContent = "Possum School • Certyfikat B2";
       topTitle.textContent = "Program B2 — Pakiet 1";
     } else {
       const lesson = getLesson(view.lessonId);
       backBtn.classList.remove("hidden");
+      brandBtn.classList.add("hidden");
       stepper.classList.remove("hidden");
       topSub.textContent = `Klaster ${lesson.number}/3 • ${lesson.duration}`;
       topTitle.textContent = lesson.title;
@@ -141,10 +131,17 @@
     hideDiacritics();
 
     const main = document.getElementById("main-content");
+    main.classList.toggle("main-content--welcome", view.screen === "welcome");
+    main.classList.remove("screen-animate");
+    void main.offsetWidth;
+    main.classList.add("screen-animate");
+
     main.scrollTop = 0;
     window.scrollTo(0, 0);
 
-    if (view.screen === "hub") {
+    if (view.screen === "welcome") {
+      renderWelcome(main);
+    } else if (view.screen === "hub") {
       renderHub(main);
     } else if (view.screen === "lesson") {
       if (view.module === 1) renderModule1(main);
@@ -153,6 +150,54 @@
     } else if (view.screen === "summary") {
       renderSummary(main);
     }
+  }
+
+  // ==================== SCREEN 3.0: WELCOME SCREEN ====================
+  function renderWelcome(container) {
+    const totalXP = getTotalXP();
+    const hasProgress = totalXP > 0;
+
+    container.innerHTML = `
+      <section class="welcome-screen" aria-label="Ekran powitalny Possum School">
+        <div class="welcome-top-actions">
+          <button type="button" id="btn-welcome-settings" class="icon-btn" aria-label="Ustawienia komfortu" title="Ustawienia komfortu i ręki">⚙️</button>
+        </div>
+
+        <div class="welcome-center">
+          <img
+            src="${LOGO_PATH}"
+            alt="Logo Possum School — maskotka oposa"
+            class="welcome-logo"
+            width="150"
+            height="150"
+          />
+          <h1 class="welcome-title">Possum School</h1>
+          <p class="welcome-subtitle">Twój przewodnik po języku polskim (A2–B2)</p>
+          <p class="welcome-desc">
+            Witaj! Готуйся до сертифікаційного іспиту B2 у зручному ритмі по 30–40 хвилин.
+          </p>
+
+          ${hasProgress
+            ? `<div class="welcome-xp-badge">⭐ Twój postęp: ${totalXP} / 180 XP</div>`
+            : `<div class="welcome-xp-badge welcome-xp-badge--new">Pakiet 1: Poziom B2 • 3 klastry</div>`}
+        </div>
+      </section>
+    `;
+
+    document.getElementById("btn-welcome-settings").addEventListener("click", () => {
+      document.getElementById("settings-modal").classList.remove("hidden");
+    });
+
+    setBottomCTA(`
+      <button type="button" id="btn-start-learning" class="btn-primary">
+        ${hasProgress ? "Kontynuuj naukę" : "Rozpocznij naukę"}
+      </button>
+    `);
+
+    document.getElementById("btn-start-learning").addEventListener("click", () => {
+      view.screen = "hub";
+      render();
+    });
   }
 
   // ==================== SCREEN 0: HUB ====================
@@ -167,7 +212,7 @@
 
     container.innerHTML = `
       <div class="hub-welcome">
-        ${getPossumSvg(false)}
+        <img src="${LOGO_PATH}" alt="Maskotka Possum School" class="possum-logo-img" width="64" height="64" />
         <div>
           <strong style="font-size:15px;">Cześć! Przygotuj się do egzaminu B2</strong>
           <p class="muted-small">Wybierz klaster tematyczny (czytanie, gramatyka i opis ilustracji).</p>
@@ -755,7 +800,7 @@
 
     container.innerHTML = `
       <section class="card" style="text-align:center;">
-        ${getPossumSvg(true)}
+        <img src="${LOGO_PATH}" alt="Maskotka Possum School" class="possum-logo-img possum-logo-img--lg" width="96" height="96" />
         <h2 class="section-heading">Klaster ${lesson.number} ukończony!</h2>
         <p class="muted-small">${lesson.title}</p>
 
@@ -859,6 +904,11 @@
     render();
   });
 
+  document.getElementById("btn-brand-welcome").addEventListener("click", () => {
+    view.screen = "welcome";
+    render();
+  });
+
   document.querySelectorAll(".step-pill").forEach((btn) => {
     btn.addEventListener("click", () => {
       view.screen = "lesson";
@@ -891,7 +941,7 @@
     state.progress = JSON.parse(JSON.stringify(defaultState.progress));
     saveState();
     document.getElementById("settings-modal").classList.add("hidden");
-    view.screen = "hub";
+    view.screen = "welcome";
     render();
   });
 

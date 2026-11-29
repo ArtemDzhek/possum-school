@@ -1,4 +1,4 @@
-const CACHE_NAME = "possum-school-b2-pakiet1-v2";
+const CACHE_NAME = "possum-school-b2-pakiet1-v3-final";
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
@@ -6,6 +6,7 @@ const ASSETS_TO_CACHE = [
   "./app.js",
   "./data/lessons.js",
   "./manifest.json",
+  "./media/possum_school_logo.jpg",
   "./media/icon-192.png",
   "./media/icon-512.png",
   "./media/b2_job_interview_negotiation.jpg",
