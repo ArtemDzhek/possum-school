@@ -1,131 +1,19 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="uk">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#F8F7F4" />
-  <title>Possum School — Program B2 (Pakiet 1)</title>
+  <meta name="theme-color" content="#2F6F6D" />
+  <title>Possum School — Мультикурсовий PWA (v4)</title>
   <link rel="manifest" href="./manifest.json" />
-  <link rel="apple-touch-icon" href="./media/icon-192.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./media/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./media/icon-192.png" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <div id="app" class="app-shell">
-    <!-- Top Read-Only Zone (hidden on Welcome Screen, shown on Hub & Lesson screens) -->
-    <header class="top-bar hidden" id="top-bar">
-      <div class="top-bar__left">
-        <button id="btn-back-hub" class="icon-btn hidden" aria-label="Wróć do listy lekcji" title="Zamknij lekcję">✕</button>
-        <button id="btn-brand-welcome" class="brand-home-btn" aria-label="Wróć do ekranu powitalnego" title="Ekran powitalny Possum School">
-          <img src="./media/possum_school_logo.jpg" alt="Logo Possum School" class="top-brand-logo" />
-        </button>
-        <div class="top-bar__titles">
-          <span id="top-subtitle" class="top-subtitle">Possum School • Certyfikat B2</span>
-          <h1 id="top-title" class="top-title">Program B2 — Pakiet 1</h1>
-        </div>
-      </div>
-      <div class="top-bar__right">
-        <span id="xp-badge" class="xp-pill" title="Zdobyte punkty XP">0 / 180 XP</span>
-        <button id="btn-settings" class="icon-btn" aria-label="Ustawienia komfortu" title="Ustawienia komfortu i ręki">⚙️</button>
-      </div>
-    </header>
-
-    <!-- Module Stepper (visible inside lesson) -->
-    <nav id="module-stepper" class="module-stepper hidden" aria-label="Postęp modułów">
-      <button class="step-pill" data-mod="1">1. Słownictwo i tekst</button>
-      <button class="step-pill" data-mod="2">2. Gramatyka B2</button>
-      <button class="step-pill" data-mod="3">3. Analiza obrazu</button>
-    </nav>
-
-    <!-- Scrollable Middle Content Zone -->
-    <main id="main-content" class="main-content" tabindex="-1"></main>
-
-    <!-- Polish Diacritics Bar (above keyboard on input focus) -->
-    <div id="diacritics-bar" class="diacritics-bar hidden" role="toolbar" aria-label="Polskie znaki">
-      <button type="button" data-char="ą">ą</button>
-      <button type="button" data-char="ć">ć</button>
-      <button type="button" data-char="ę">ę</button>
-      <button type="button" data-char="ł">ł</button>
-      <button type="button" data-char="ń">ń</button>
-      <button type="button" data-char="ó">ó</button>
-      <button type="button" data-char="ś">ś</button>
-      <button type="button" data-char="ź">ź</button>
-      <button type="button" data-char="ż">ż</button>
-    </div>
-
-    <!-- Bottom Primary Thumb Zone (76px + safe-area) -->
-    <footer id="bottom-bar" class="bottom-bar hidden">
-      <div id="bottom-bar-inner" class="bottom-bar__inner"></div>
-    </footer>
-  </div>
-
-  <!-- Settings Modal (Reduce Motion & Handedness) -->
-  <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h2 id="settings-title">Ustawienia komfortu (UX)</h2>
-        <button id="btn-close-settings" class="icon-btn" aria-label="Zamknij">✕</button>
-      </div>
-      <div class="setting-row">
-        <div>
-          <strong>Ogranicz animacje (Reduce Motion)</strong>
-          <p class="muted-small">Wyłącza przejścia ekranów, animację maskotki oraz mikroanimacje przycisków.</p>
-        </div>
-        <label class="switch">
-          <input type="checkbox" id="toggle-reduce-motion" />
-          <span class="slider"></span>
-        </label>
-      </div>
-      <div class="setting-row">
-        <div>
-          <strong>Tryb jednej ręki (Układ przycisku CTA)</strong>
-          <p class="muted-small">Dopasuj główny przycisk w dolnej strefie kciuka.</p>
-        </div>
-        <select id="select-hand-mode" class="select-control">
-          <option value="full">Pełna szerokość (100%)</option>
-          <option value="right">Prawa ręka (75% po prawej)</option>
-          <option value="left">Lewa ręka (75% po lewej)</option>
-        </select>
-      </div>
-      <div class="setting-row">
-        <div>
-          <strong>Resetuj postęp Pakietu 1</strong>
-          <p class="muted-small">Wyczyść lokalne dane (localStorage) i punkty XP.</p>
-        </div>
-        <button id="btn-reset-progress" class="btn-danger-outline">Resetuj</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Full-Screen Scene Lightbox Modal -->
-  <div id="lightbox-modal" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Powiększony obraz">
-    <div class="lightbox__stage" id="lightbox-stage">
-      <img id="lightbox-img" src="" alt="Ilustracja egzaminacyjna B2" />
-    </div>
-    <div class="lightbox__controls">
-      <button id="btn-zoom-toggle" class="lightbox__btn">
-        <svg class="icon-inline" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="7"></circle>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          <line x1="11" y1="8" x2="11" y2="14"></line>
-          <line x1="8" y1="11" x2="14" y2="11"></line>
-        </svg>
-        <span>Powiększ 2x</span>
-      </button>
-      <button id="btn-lightbox-close" class="lightbox__btn lightbox__btn--close" aria-label="Zamknij podgląd">✕ Zamknij</button>
-    </div>
-    <div id="lightbox-drawer" class="lightbox__drawer">
-      <button id="btn-drawer-toggle" class="drawer__handle">▲ Podpowiedź wizualna (Szczegóły B2)</button>
-      <div id="drawer-content" class="drawer__content"></div>
-    </div>
-  </div>
-
-  <!-- Tooltip Popover for Vocab in Reading -->
-  <div id="vocab-tooltip" class="vocab-tooltip hidden" role="tooltip"></div>
-
-  <script src="./data/lessons.js"></script>
+  <div id="app" class="app-shell"></div>
+  <div id="modal-root" class="modal-root" aria-live="polite"></div>
+  <script src="./data/courses.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

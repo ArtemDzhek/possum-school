@@ -1,12 +1,13 @@
 {
-  "name": "Possum School — Program B2 (Pakiet 1)",
-  "short_name": "Possum B2",
-  "description": "Modułowa aplikacja PWA do nauki języka polskiego na poziomie B2 (Certyfikat)",
+  "name": "Possum School — Мультикурсовий PWA",
+  "short_name": "Possum School",
+  "description": "Мобільний PWA-додаток для вивчення польської (B2) та англійської (A1) мов для україномовних",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#F8F7F4",
   "theme_color": "#2F6F6D",
-  "orientation": "portrait",
+  "orientation": "portrait-primary",
   "icons": [
     {
       "src": "./media/icon-192.png",
