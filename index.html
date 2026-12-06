@@ -1,19 +1,131 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#2F6F6D" />
-  <title>Possum School — Мультикурсовий PWA (v4)</title>
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./media/icon-192.png" />
-  <link rel="apple-touch-icon" sizes="192x192" href="./media/icon-192.png" />
-  <link rel="stylesheet" href="./styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta name="theme-color" content="#2F6F6D">
+  <meta name="description" content="Possum School — мобільний PWA-тренажер для вивчення польської (B2) та англійської (A1) мов">
+  <title>Possum School — Мовна платформа</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./media/icon-192.png">
+  <link rel="apple-touch-icon" href="./media/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <div id="app" class="app-shell"></div>
-  <div id="modal-root" class="modal-root" aria-live="polite"></div>
-  <script src="./data/courses.js"></script>
+  <div id="app" class="app-shell">
+    <header class="app-header" id="app-header">
+      <div class="header-top">
+        <button type="button" id="btn-back" class="icon-btn hidden" aria-label="Повернутися до хабу">✕</button>
+        <div id="course-switcher" class="segmented-control" role="tablist" aria-label="Вибір мовного курсу">
+          <button type="button" class="segment-btn active" data-course="pl-b2" role="tab" aria-selected="true">🇵🇱 Польська B2</button>
+          <button type="button" class="segment-btn" data-course="en-a1" role="tab" aria-selected="false">🇬🇧 Англійська A1</button>
+        </div>
+        <div id="lesson-header-info" class="lesson-header-info hidden">
+          <span id="lesson-step-badge" class="step-badge">Модуль 1/3</span>
+          <span id="lesson-xp-badge" class="xp-badge">0 XP</span>
+        </div>
+        <button type="button" id="btn-settings" class="icon-btn" aria-label="Налаштування">⚙️</button>
+      </div>
+    </header>
+
+    <main id="main-content" class="main-content" tabindex="-1"></main>
+
+    <footer id="thumb-footer" class="thumb-footer">
+      <div id="diacritic-bar" class="diacritic-bar hidden" aria-label="Панель спеціальних літер"></div>
+      <button type="button" id="primary-cta" class="primary-cta">Розпочати урок</button>
+    </footer>
+  </div>
+
+  <!-- Модальне вікно Налаштувань -->
+  <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="settings-title">Налаштування</h2>
+        <button type="button" id="btn-close-settings" class="icon-btn" aria-label="Закрити налаштування">✕</button>
+      </div>
+      <div class="modal-body">
+        <section class="settings-section">
+          <h3>Активний мовний курс</h3>
+          <div class="course-cards-grid">
+            <button type="button" class="course-select-card" data-course="pl-b2">
+              <span class="course-title">🇵🇱 Польська B2</span>
+              <span class="course-xp" id="settings-xp-pl">0 XP</span>
+            </button>
+            <button type="button" class="course-select-card" data-course="en-a1">
+              <span class="course-title">🇬🇧 Англійська A1</span>
+              <span class="course-xp" id="settings-xp-en">0 XP</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <label class="toggle-row" for="toggle-free-access">
+            <div>
+              <strong>Відкрити всі уроки (Вільний доступ)</strong>
+              <p class="hint-text">Дозволяє перейти до будь-якого кластера курсу без черги</p>
+            </div>
+            <input type="checkbox" id="toggle-free-access">
+          </label>
+          <div id="free-access-list" class="free-access-list hidden"></div>
+        </section>
+
+        <section class="settings-section">
+          <h3>Резервна копія прогресу</h3>
+          <button type="button" id="btn-export-progress" class="secondary-btn full-width">Скопіювати код прогресу</button>
+          <div class="restore-row">
+            <input type="text" id="input-import-progress" placeholder="Вставте код прогресу..." aria-label="Код прогресу">
+            <button type="button" id="btn-import-progress" class="secondary-btn">Відновити</button>
+          </div>
+          <p id="backup-status" class="status-msg hidden"></p>
+        </section>
+
+        <section class="settings-section">
+          <label class="toggle-row" for="toggle-reduce-motion">
+            <div>
+              <strong>Вимкнути анімації (Reduce Motion)</strong>
+              <p class="hint-text">Прибирає плавні переходи та рух талісмана</p>
+            </div>
+            <input type="checkbox" id="toggle-reduce-motion">
+          </label>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Повноекранний перегляд ілюстрації (Lightbox) -->
+  <div id="lightbox-modal" class="lightbox-backdrop hidden" role="dialog" aria-modal="true" aria-label="Збільшене зображення">
+    <button type="button" id="btn-close-lightbox" class="lightbox-close-btn">Закрити ✕</button>
+    <div class="lightbox-img-wrap">
+      <img id="lightbox-img" src="" alt="Ілюстрація до завдання">
+    </div>
+  </div>
+
+  <!-- Ініціалізація глобального реєстру уроків -->
+  <script>
+    window.POSSUM_LESSONS = window.POSSUM_LESSONS || [];
+  </script>
+
+  <!-- Модульні пакети курсу Польська B2 (Кластери 1–28) -->
+  <script src="./data/pl-b2-p01.js"></script>
+  <script src="./data/pl-b2-p02.js"></script>
+  <script src="./data/pl-b2-p03.js"></script>
+  <script src="./data/pl-b2-p04.js"></script>
+  <script src="./data/pl-b2-p05.js"></script>
+  <script src="./data/pl-b2-p06.js"></script>
+  <script src="./data/pl-b2-p07.js"></script>
+  <script src="./data/pl-b2-p08.js"></script>
+  <script src="./data/pl-b2-p09.js"></script>
+  <script src="./data/pl-b2-p10.js"></script>
+
+  <!-- Модульні пакети курсу Англійська A1 (Кластери 1–19) -->
+  <script src="./data/en-a1-p01.js"></script>
+  <script src="./data/en-a1-p02.js"></script>
+  <script src="./data/en-a1-p03.js"></script>
+  <script src="./data/en-a1-p04.js"></script>
+  <script src="./data/en-a1-p05.js"></script>
+  <script src="./data/en-a1-p06.js"></script>
+
+  <!-- Головний рушій застосунку -->
   <script src="./app.js"></script>
 </body>
 </html>
