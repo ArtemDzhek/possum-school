@@ -1,13 +1,14 @@
 {
-  "name": "Possum School — Мультикурсовий PWA",
+  "name": "Possum School — Мовна платформа",
   "short_name": "Possum School",
-  "description": "Мобільний PWA-додаток для вивчення польської (B2) та англійської (A1) мов для україномовних",
+  "description": "Автономний мобільний PWA-тренажер для вивчення польської (B2) та англійської (A1) мов",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#F8F7F4",
   "theme_color": "#2F6F6D",
-  "orientation": "portrait-primary",
+  "lang": "uk",
   "icons": [
     {
       "src": "./media/icon-192.png",
